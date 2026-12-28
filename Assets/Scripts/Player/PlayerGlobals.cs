@@ -8,9 +8,14 @@ namespace Player
         #region Variables
         public static PlayerGlobals Instance;
 
-        [Foldout("Movement")] private Vector2 _moveSpeed;
+        [Foldout("Movement")] 
+        [SerializeField] private Vector2 _moveSpeed;
+
+        #region Getters And Setters
+        public Vector2 MoveSpeed { get { return _moveSpeed; } }
         #endregion
-        
+        #endregion
+
         private void Awake()
         {
             if (Instance == null)
