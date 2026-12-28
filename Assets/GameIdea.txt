@@ -1,0 +1,21 @@
+build a modular tank
+different gear for  making the tank
+each gear can be modded like Warframe
+roguelike upgrades like Alawar games
+
+gear types:
+- Hull
+- Mobility
+- Turret/gun
+
+Gear responsibilities:
+Hull:
+- health
+- shields
+- armor
+- augments other gear
+Mobility:
+how the tank will move around
+Turret/Gun:
+might be seperated in the future depending on my confidence
+how the tank attacks
