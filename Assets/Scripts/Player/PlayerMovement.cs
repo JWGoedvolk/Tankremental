@@ -11,7 +11,9 @@ namespace Player
 		private Rigidbody _rb;
 		private Vector2 _moveDirection;
 		[ShowNonSerializedField] private float _currentSpeed;
-		[SerializeField] private float _maxForwardSpeed = 5f;
+		
+		[Foldout("Speeds"), SerializeField] private float _maxForwardSpeed = 10f;
+		[Foldout("Speeds"), SerializeField]  private float _maxBackwardSpeed = 5f;
 
 		[Foldout("Acceleration")][SerializeField] private float _acceleration = 1f;
 		[Foldout("Acceleration")]
@@ -60,14 +62,30 @@ namespace Player
 
 		private void FixedUpdate()
 		{
-			// Forward/backward movement
-			_isBraking = Mathf.Abs(_moveDirection.magnitude) == 0f;
-			float targetSpeed = _moveDirection.y * _maxForwardSpeed;
+			#region Forward/Backward Movement
+			// TODO: Rethink and rework brake system. See GameIdea.txt:Braking System Ideas
+			_isBraking = Mathf.Abs(_moveDirection.magnitude) == 0f; // Auto brake if we are not giving any movement input
+			
+			// TODO: Add cruise control feature
+			// Our target speed is always our top speed in the given direction
+			float targetSpeed;
+			if (_moveDirection.y > 0)
+			{
+				targetSpeed = _moveDirection.y * _maxForwardSpeed;
+			}
+			else if (_moveDirection.y < 0)
+			{
+				targetSpeed = _moveDirection.x * _maxBackwardSpeed;
+			}
+			else
+			{
+				targetSpeed = 0f;
+			}
 
 			float rate;
 			float curveMultiplier;
 
-			if (_isBraking)
+			if (_isBraking) 
 			{
 				_brakingElapsed += Time.fixedDeltaTime;
 				float curveTime = Mathf.Clamp01(_brakingElapsed / _brakingCurveDuration);
@@ -141,8 +159,9 @@ namespace Player
 			Vector3 velocity = _rb.linearVelocity;
 			velocity.x = forward.x * _currentSpeed;
 			velocity.z = forward.z * _currentSpeed;
+			#endregion
 
-			// Turning
+			#region Turning
 			float targetTurningSpeed = _moveDirection.x * _turning;
 			if (!Mathf.Approximately(_moveDirection.x, 0f)) // We are turning
 			{
@@ -164,6 +183,7 @@ namespace Player
 					_currentTurningSpeed = 0f;
 				}
 			}
+			#endregion
 
 			_rb.angularVelocity = transform.up * _currentTurningSpeed;
 			_rb.linearVelocity = velocity;

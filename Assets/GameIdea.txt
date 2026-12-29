@@ -5,7 +5,7 @@ roguelike upgrades like Alawar games
 
 gear types:
 - Hull
-- Mobility
+- Locomotion
 - Turret/gun
 
 Gear responsibilities:
@@ -16,6 +16,16 @@ Hull:
 - augments other gear
 Mobility:
 how the tank will move around
-Turret/Gun:
-might be seperated in the future depending on my confidence
-how the tank attacks
+- Top speeds
+- acceleration and deceleration
+- breaking
+Turret:
+How the turret moves and acts
+gun:
+the weapon of the tank
+
+Break System Ideas:
+Breaking is an immediate cut of all acceleration and deceleration and forcing us to go to a standstill as quickly as possible
+Breaking input needed
+    possible buttons: ctrl
+Improving turning performance while breaking. improvement linked to how fast we were going when we started (drifting?!)
