@@ -1,10 +1,12 @@
-﻿using NaughtyAttributes;
+﻿using System.Collections.Generic;
+using Items;
+using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace Player
 {
-	public class PlayerMovement : MonoBehaviour
+	public class PlayerMovement : MonoBehaviour, IItemEquipable
 	{
         #region Variables
 
@@ -43,7 +45,12 @@ namespace Player
 		[Foldout("Turning"), ShowNonSerializedField] private float _turningElapsed;
 		[Foldout("Turning"), ShowNonSerializedField] private float _currentTurningSpeed;
 
-		[SerializeField] private PlayerInput _playerInput;
+		[Foldout("Items"), SerializeField, OnValueChanged(nameof(OnEquip)), AllowNesting] private LocomotionBaseItemSo currentBaseItem;
+		private readonly List<ItemType> _validItemTypes = new List<ItemType>()
+		{
+			ItemType.Locomotion
+		};
+		public LocomotionBaseItemSo CurrentItem {get {return currentBaseItem;}}
 
         #endregion
 
@@ -54,9 +61,9 @@ namespace Player
 				_rb = GetComponent<Rigidbody>();
 			}
 
-			if (_playerInput == null)
+			if (currentBaseItem != null)
 			{
-				_playerInput = GetComponent<PlayerInput>();
+				OnEquip();
 			}
 		}
 
@@ -192,8 +199,58 @@ namespace Player
 		public void OnMove(InputAction.CallbackContext ctx)
 		{
 			_moveDirection = ctx.ReadValue<Vector2>();
-			//Debug.Log($"{ctx.phase}: {ctx.ReadValue<Vector2>()}");
-			//Debug.Log(_moveDirection);
+		}
+
+		[Button("Update Stat From Items")]
+		private void OnEquip()
+		{
+			_maxForwardSpeed           = currentBaseItem.MaxForwardSpeed;
+			_maxBackwardSpeed          = currentBaseItem.MaxBackwardSpeed;
+			_turning                   = currentBaseItem.MaxTurnSpeed;
+			
+			_acceleration              = currentBaseItem.Acceleration;
+			_accelerationCurve         = currentBaseItem.AccelerationCurve;
+			_accelerationCurveDuration = currentBaseItem.AccelerationDuration;
+			
+			_deceleration              = currentBaseItem.Deceleration;
+			_DecelerationCurveDuration = currentBaseItem.DecelerationDuration;
+			_DecelerationCurve         = currentBaseItem.DecelerationCurve;
+			
+			_braking                   = currentBaseItem.Braking;
+			_brakingCurveDuration      = currentBaseItem.BrakingDuration;
+			_brakingCurve              = currentBaseItem.BrakingCurve;
+		}
+		public void OnEquip(BaseItem baseItem)
+		{
+			OnEquip();
+		}
+		public void OnUnequip(BaseItem baseItem)
+		{
+			
+		}
+		public void EquipItem(BaseItem baseItem)
+		{
+			if (ItemIsEquipable(baseItem))
+			{
+				currentBaseItem = (LocomotionBaseItemSo)baseItem;
+				OnEquip();
+			}
+		}
+		public bool UnequipItem(BaseItem baseItem)
+		{
+			if (ItemIsEquipable(baseItem))
+			{
+				EquipItem(baseItem);
+				return true;
+			}
+			else
+			{
+				return false;
+			}
+		}
+		public bool ItemIsEquipable(BaseItem baseItem)
+		{
+			return _validItemTypes.Contains(baseItem.Type);
 		}
 	}
 }
