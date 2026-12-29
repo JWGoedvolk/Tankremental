@@ -1,5 +1,4 @@
 ﻿using System;
-using NaughtyAttributes;
 using Player;
 using UnityEngine;
 
@@ -9,18 +8,16 @@ namespace Items
 	{
 		[SerializeField] private PlayerMovement _playerMovement;
 		[SerializeField] private PlayerTurretController _playerTurretController;
-		
-		[SerializeField] private LocomotionBaseItemSo _defaultLocomotionItem;
 
-		void OnEnable()
+		void Awake()
 		{
 			if (_playerMovement == null)
 			{
 				Debug.LogWarning("No player movement assigned to item manager");
 			}
-			else
+			if (_playerTurretController == null)
 			{
-				_defaultLocomotionItem = _playerMovement.CurrentItem;
+				Debug.LogWarning("No player turrets assigned to item manager");
 			}
 		}
 
@@ -56,9 +53,15 @@ namespace Items
 							{
 								throw new NullReferenceException($"No player turrets assigned to item manager: {gameObject.name}");
 							}
-							throw new NotImplementedException("Turret item system not implemented yet");
+							_playerTurretController.EquipItem(baseItem);
+							break;
 						case ItemType.Gun:
-							throw new NotImplementedException("Player weapons system not implemented yet");
+							if (_playerTurretController == null)
+							{
+								throw new NullReferenceException($"No player turrets assigned to item manager: {gameObject.name}");
+							}
+							_playerTurretController.EquipItem(baseItem);
+							break;
 						case ItemType.Ammo:
 							throw new NotImplementedException("Player weapons system not implemented yet");
 					}
@@ -70,19 +73,6 @@ namespace Items
 					item.OnPickup();
 				}
 			}
-		}
-
-		[Button]
-		public void OnDropLocomotion()
-		{
-			if (_playerMovement == null)
-			{
-				throw new NullReferenceException("No player movement assigned to item manager");
-			}
-			
-			// TODO: Think about spawning the dropped item as a new pick up item game object
-			_playerMovement.UnequipItem(_playerMovement.CurrentItem);
-			_playerMovement.EquipItem(_defaultLocomotionItem);
 		}
 	}
 }

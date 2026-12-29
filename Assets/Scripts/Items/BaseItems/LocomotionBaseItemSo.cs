@@ -4,9 +4,8 @@ using UnityEngine;
 namespace Items
 {
 	/// <summary>
-	/// This is the base of Locomotion Items. Locomotion items will determine how the player moves around by changing (for now) acceleration and deceleration curves and values and changing top speeds
-	/// All the values for the items will be managed by their respective system scripts
-	/// TODO: reword this for clarity
+	/// This is the base of Locomotion Items. Locomotion items will determine how the player moves around by
+	/// changing (for now) acceleration and deceleration curves and values and changing top speeds. values set in PlayerMovement when equipped
 	/// </summary>
 	
 	[CreateAssetMenu(fileName = "Item_Locomotion_", menuName = "Items/Locomotion", order = 0)]

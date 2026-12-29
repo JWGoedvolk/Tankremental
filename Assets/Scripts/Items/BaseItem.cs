@@ -9,8 +9,13 @@ namespace Items
 		Hull,
 		TurretHousing,
 		Gun,
-		Ammo
+		Ammo,
+		Mod
 	}
+	
+	/// <summary>
+	/// The base class all future items will be inheriting from
+	/// </summary>
 	[CreateAssetMenu(fileName = "Item_", menuName = "Items/", order = 0)][System.Serializable]
 	public class BaseItem : ScriptableObject
 	{

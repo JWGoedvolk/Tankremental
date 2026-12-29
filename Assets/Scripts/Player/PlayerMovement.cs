@@ -60,11 +60,6 @@ namespace Player
 			{
 				_rb = GetComponent<Rigidbody>();
 			}
-
-			if (currentBaseItem != null)
-			{
-				OnEquip();
-			}
 		}
 
 		private void FixedUpdate()
@@ -200,9 +195,8 @@ namespace Player
 		{
 			_moveDirection = ctx.ReadValue<Vector2>();
 		}
-
-		[Button("Update Stat From Items")]
-		private void OnEquip()
+		
+		public void OnEquip(BaseItem baseItem)
 		{
 			_maxForwardSpeed           = currentBaseItem.MaxForwardSpeed;
 			_maxBackwardSpeed          = currentBaseItem.MaxBackwardSpeed;
@@ -220,10 +214,6 @@ namespace Player
 			_brakingCurveDuration      = currentBaseItem.BrakingDuration;
 			_brakingCurve              = currentBaseItem.BrakingCurve;
 		}
-		public void OnEquip(BaseItem baseItem)
-		{
-			OnEquip();
-		}
 		public void OnUnequip(BaseItem baseItem)
 		{
 			
@@ -233,19 +223,14 @@ namespace Player
 			if (ItemIsEquipable(baseItem))
 			{
 				currentBaseItem = (LocomotionBaseItemSo)baseItem;
-				OnEquip();
+				OnEquip(baseItem);
 			}
 		}
-		public bool UnequipItem(BaseItem baseItem)
+		public void UnequipItem(BaseItem baseItem)
 		{
 			if (ItemIsEquipable(baseItem))
 			{
 				EquipItem(baseItem);
-				return true;
-			}
-			else
-			{
-				return false;
 			}
 		}
 		public bool ItemIsEquipable(BaseItem baseItem)
